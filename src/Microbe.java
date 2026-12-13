@@ -21,7 +21,7 @@ public class Microbe {
         } else  {
             this.energy = 50;
         }
-        if  (0.5 <= size && size <= 10.0) {
+        if  (size >= 0.5 && size <= 10.0) {
             this.size = size;
         }  else  {
             this.size = 1.0;
