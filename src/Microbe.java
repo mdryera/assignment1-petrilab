@@ -16,7 +16,7 @@ public class Microbe {
         }  else {
             this.species = species;
         }
-        if  (0 <= energy && energy <= 100) {
+        if (energy >= 0 && energy <= 100) {
             this.energy = energy;
         } else  {
             this.energy = 50;
