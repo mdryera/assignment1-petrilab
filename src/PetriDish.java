@@ -71,4 +71,54 @@ public class PetriDish {
         }
         return aliveCount;
     }
+    public Microbe strongest() {
+        Microbe best = null;
+        for ( int i = 0; i < count; i++ ) {
+            if (slots[i].isAlive()){
+                if (best == null || slots[i].getEnergy() > best.getEnergy()) {
+                    best = slots[i];
+                }
+            }
+        }
+        return best;
+    }
+    public double averageEnergy(){
+        int sum = 0;
+        int aliveCount = 0;
+        for ( int i = 0; i < count; i++ ) {
+            if (slots[i].isAlive()) {
+                sum += slots[i].getEnergy();
+                aliveCount++;
+            }
+        }
+        if (aliveCount == 0) {
+            return 0.0;
+        }
+        return (double) sum / aliveCount;
+    }
+    public int removeDead(){
+        int oldCount = count;
+        int next = 0;
+        for ( int i = 0; i < count; i++ ) {
+            if (slots[i].isAlive()) {
+                slots[next] = slots[i];
+                next++;
+            }
+        }
+        for ( int i = next; i < oldCount; i++ ) {
+            slots[i] = null;
+        }
+        count = next;
+        return oldCount - count;
+    }
+    public void printReport(){
+        System.out.println(label + " | tick " + tickNumber + " | alive " + countAlive() + " | count " + count + "/" + getCapacity());
+        for ( int i = 0; i < count; i++ ) {
+            System.out.println(slots[i]);
+        }
+    }
+    @Override
+    public String toString() {
+        return String.format("%s | count %d/%d | alive %d | avg energy %.1f",  label, count, getCapacity(), countAlive(), averageEnergy());
+    }
 }
